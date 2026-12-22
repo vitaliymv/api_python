@@ -1,0 +1,7 @@
+services:
+  api:
+    build: .
+    container_name: api_python
+    ports:
+      - "8000:8000"
+    image: vetaliymv/api_python:v1

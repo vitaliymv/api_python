@@ -32,13 +32,13 @@ jobs:
 
       - name: Push Docker image
         run: |
-          docker push vetaliymv/python_api:latest
-          docker push vetaliymv/python_api:${{ github.sha }}
+          docker push vetaliymv/api_python:latest
+          docker push vetaliymv/api_python:${{ github.sha }}
 
       - name: Trigger Render Deploy
         env:
           RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
         run: |
           curl --fail --show-error --get \
-            --data-urlencode "imgURL=docker.io/vetaliymv/python_api:${GITHUB_SHA}" \
+            --data-urlencode "imgURL=docker.io/vetaliymv/api_python:${GITHUB_SHA}" \
             "$RENDER_DEPLOY_HOOK_URL"
